@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>À l'amour de ma vie</title>
+    <!-- Styles et Outils -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Polices élégantes : Playfair pour les titres, Lato pour le corps -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Couleurs : Or (Jaune/Orange), Bordeaux (Rouge foncé), Crème */
+        :root {
+            --color-primary: #800020; /* Bordeaux */
+            --color-secondary: #DAA520; /* Goldenrod - Or */
+            --color-background: #F8F8F8; /* Crème clair */
+        }
+        
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-primary);
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .elegant-card {
+            background-color: white;
+            border: 2px solid var(--color-secondary);
+            border-radius: 1rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        /* NOUVEAU : Animation Cœurs élégants en arrière plan */
+        .heart-bg {
+            position: fixed;
+            top: -10vh;
+            font-size: 1.5rem;
+            color: rgba(218, 165, 32, 0.3); /* Cœur doré transparent */
+            animation: fall linear infinite;
+            z-index: -1;
+            /* Utilisation d'un dégradé pour le cœur pour plus d'élégance si possible */
+        }
+        
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(180deg); }
+        }
+
+        /* Galerie Photos */
+        .photo-frame {
+            border: 4px solid var(--color-secondary);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s ease;
+        }
+
+        /* Bougies */
+        .flame {
+            animation: flicker 1s infinite alternate;
+            transform-origin: center bottom;
+        }
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.9) rotate(2deg); opacity: 0.8; }
+        }
+        .candle-out { opacity: 0; transition: 1s; }
+        
+        .slideshow-img {
+            display: none;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .active-slide {
+            display: block;
+            animation: fadeImg 1.5s;
+        }
+        @keyframes fadeImg {
+            from { opacity: 0.4; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center py-10 px-4">
+
+    <!-- Effet de fond : Pluie de coeurs dorés -->
+    <div id="hearts-container"></div>
+
+    <!-- HEADER ÉLÉGANT -->
+    <header class="text-center mt-6 mb-8 max-w-xl animate-[fadeIn_2s]">
+        <h2 class="title-font text-3xl font-italic tracking-wider mb-2 text-gray-600">Pour celle qui compte le plus,</h2>
+        <h1 class="title-font text-7xl md:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-700 to-amber-500 drop-shadow-md">Emmanuelle</h1>
+        <p class="text-xl mt-4 text-gray-700 font-light">
+            Vingt ans. Le début d'une nouvelle ère à deux.
+        </p>
+    </header>
+
+    <!-- SECTION PHOTOS (CAROUSEL) -->
+    <div class="relative w-full max-w-lg h-[400px] mb-12">
+        <div class="photo-frame w-full h-full bg-gray-100 relative overflow-hidden rounded-md">
+            <!-- 
+                👇 C'EST ICI QUE TU METTRAS LES LIENS DE TES PHOTOS (URL directes) 👇
+                Utilise le même nombre de balises <img> que de photos que tu as.
+            -->
+            <img src="unnamed.jpg" class="slideshow-img active-slide" alt="Photo 1">
+           
+            <!-- Légende -->
+            <div class="absolute bottom-0 left-0 w-full p-4 text-center bg-black/30 text-white title-font text-3xl">
+                Ta journée
+            </div>
+        </div>
+        
+        <!-- Boutons navigation -->
+        <button onclick="changeSlide(-1)" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white text-3xl transition">❮</button>
+        <button onclick="changeSlide(1)" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/80 hover:text-white text-3xl transition">❯</button>
+    </div>
+
+    <!-- MESSAGE ROMANTIQUE ET MATURE -->
+    <div class="elegant-card max-w-3xl w-full mx-4 p-10 text-center mb-12">
+        
+        <h3 class="title-font text-4xl text-yellow-700 mb-6 font-semibold italic">Un amour qui grandit.</h3>
+        
+        <div class="text-lg leading-relaxed text-gray-800 space-y-5">
+            <p>
+                Ma Chère Emmanuella, ma "Madame",
+                À l'aube de tes 20 ans, je voulais te dédier plus qu'une simple carte : 
+                la promesse que l'aventure que nous avons commencée ne fait que s'approfondir.
+            </p>
+            <p>
+                Ce n'est pas l'âge que nous célébrons, mais la personne extraordinaire que tu deviens. 
+                Tu es mon roc, ma muse, et la seule femme avec qui je vois construire notre vie. 
+                Tu es déjà ma femme dans mon cœur et la certitude de cet avenir me remplit de bonheur.
+            </p>
+            <p>
+                Que cette nouvelle année t'apporte autant de succès, de joie et de paix que l'amour que tu m'apportes chaque jour. 
+                Je t'aime tendrement et profondément.
+            </p>
+        </div>
+
+        <p class="title-font text-4xl text-yellow-800 mt-8 text-right font-bold italic">Ton Homme, pour toujours.</p>
+    </div>
+
+    <!-- GATEAU ÉLÉGANT -->
+    <div class="relative w-64 h-48 mb-8">
+         <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-60 h-24 bg-amber-100 rounded-lg shadow-inner flex justify-around items-end overflow-hidden border-b-4 border-amber-300">
+             <div class="absolute top-1/2 w-full border-t-4 border-dotted border-gray-400/50"></div>
+         </div>
+         <div class="absolute bottom-24 left-1/2 transform -translate-x-1/2 w-48 h-16 bg-white rounded-lg shadow-md flex items-center justify-center border-2 border-amber-300">
+             <span class="elegant-font text-yellow-800 font-bold text-2xl">20 Ans</span>
+         </div>
+         
+         <!-- Bougies -->
+         <div class="absolute bottom-40 left-1/2 transform -translate-x-1/2 flex space-x-8">
+             <div class="relative group cursor-pointer" onclick="blowCandle(this)">
+                 <div class="w-3 h-10 bg-gradient-to-b from-yellow-700 to-yellow-900 rounded-sm"></div>
+                 <div class="flame w-3 h-5 bg-yellow-400 rounded-full absolute -top-4 left-0 shadow-[0_0_10px_orange]"></div>
+             </div>
+             <div class="relative group cursor-pointer" onclick="blowCandle(this)">
+                 <div class="w-3 h-10 bg-gradient-to-b from-yellow-700 to-yellow-900 rounded-sm"></div>
+                 <div class="flame w-3 h-5 bg-yellow-400 rounded-full absolute -top-4 left-0 shadow-[0_0_10px_orange]"></div>
+             </div>
+         </div>
+         <p class="absolute -bottom-8 w-full text-center text-gray-500 text-sm animate-pulse">Fais un vœu et éteins les bougies...</p>
+    </div>
+
+
+    <script>
+        // --- 1. CONFIGURATION SLIDESHOW ---
+        let slideIndex = 0;
+        const slides = document.querySelectorAll(".slideshow-img");
+        
+        function showSlides() {
+            slides.forEach(img => img.classList.remove("active-slide"));
+            slideIndex++;
+            if (slideIndex > slides.length) {slideIndex = 1}
+            slides[slideIndex-1].classList.add("active-slide");
+            
+            // Redémarre le compte à rebours de l'autoplay
+            setTimeout(showSlides, 4000); 
+        }
+        
+        function changeSlide(n) {
+            // Pour le contrôle manuel (prévient les sauts si l'autoplay est en cours de changement)
+            slides.forEach(img => img.classList.remove("active-slide"));
+            slideIndex += n;
+            if (slideIndex > slides.length) slideIndex = 1;
+            if (slideIndex < 1) slideIndex = slides.length;
+            slides[slideIndex-1].classList.add("active-slide");
+        }
+
+        // Lancer le slideshow au chargement de la page
+        if (slides.length > 0) {
+            slides[0].classList.add("active-slide"); // Affiche la première slide immédiatement
+            setTimeout(showSlides, 4000); // Démarre l'autoplay après 4s
+        }
+
+        // --- 2. NOUVEAU : CONFIGURATION CŒURS DE FOND ÉLÉGANTS ---
+        function createHearts() {
+            const container = document.getElementById('hearts-container');
+            const heartCount = 15;
+            for(let i=0; i<heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart-bg');
+                heart.innerHTML = '✨'; // Utilisation d'une étoile/poussière dorée pour la subtilité
+                // Pour utiliser un VRAI coeur de couleur dorée, on doit le styliser :
+                // heart.innerHTML = '❤️'; 
+                // heart.style.color = 'rgba(218, 165, 32, 0.4)'; // Goldenrod semi-transparent
+                
+                // Position et vitesse aléatoire
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = Math.random() * 5 + 8 + 's'; // Vitesse plus lente
+                heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+
+        // --- 3. CONFIGURATION BOUGIES ---
+        let candlesOut = 0;
+        const totalCandles = 2;
+
+        function blowCandle(element) {
+            const flame = element.querySelector('.flame');
+            if(flame.style.opacity === "0") return;
+
+            flame.style.opacity = "0";
+            candlesOut++;
+
+            // Confettis Or/Bordeaux
+            confetti({
+                particleCount: 40,
+                spread: 50,
+                shapes: ['circle', 'star'],
+                colors: ['#DAA520', '#800020', '#FFFFFF'],
+                origin: { y: 0.8, x: element.getBoundingClientRect().left / window.innerWidth }
+            });
+
+            if(candlesOut === totalCandles) {
+                setTimeout(() => {
+                    fireworks();
+                    // Utiliser un modal élégant au lieu de l'alerte
+                    displayModal("Joyeux Anniversaire Mon Amour !", "Mon vœu le plus cher est de passer toutes les prochaines années à tes côtés, Madame.");
+                }, 500);
+            }
+        }
+
+        function fireworks() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
+            
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                // Utilisation des couleurs élégantes pour les feux d'artifice
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 }, colors: ['#DAA520', '#800020', '#FFFFFF'] }));
+            }, 250);
+        }
+
+        // --- 4. MODAL (Remplacement de l'alerte) ---
+        function displayModal(title, message) {
+            // Création du fond sombre
+            let backdrop = document.createElement('div');
+            backdrop.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-[100]';
+            backdrop.id = 'custom-modal';
+
+            // Création de la boîte de dialogue élégante
+            backdrop.innerHTML = `
+                <div class="elegant-card p-8 max-w-sm w-full text-center">
+                    <div class="text-4xl mb-4 text-yellow-700">💍</div>
+                    <h4 class="title-font text-2xl font-bold mb-3">${title}</h4>
+                    <p class="text-gray-700 mb-6">${message}</p>
+                    <button onclick="document.getElementById('custom-modal').remove()" 
+                            class="bg-yellow-700 text-white font-bold py-2 px-4 rounded-full hover:bg-yellow-800 transition">
+                        Magnifique !
+                    </button>
+                </div>
+            `;
+            document.body.appendChild(backdrop);
+        }
+    </script>
+</body>
+</html>
